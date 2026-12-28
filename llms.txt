@@ -2,7 +2,7 @@
 
 > Espacio personal y académico de Daniel Arbeláez Álvarez sobre automatización de trámites judiciales con software libre.
 
-Daniel Arbeláez Álvarez es ingeniero de software. Investiga, enseña y publica software libre sobre automatización en el sector justicia colombiano. La IA asiste; la decisión es humana.
+Daniel Arbeláez Álvarez es ingeniero de software y especialista en Inteligencia Artificial (UNIR, 2026). Investiga, enseña y publica software libre sobre automatización en el sector justicia colombiano. La IA asiste; la decisión es humana.
 
 ## Herramientas de código abierto (licencia MIT)
 
