@@ -1,6 +1,6 @@
 # Métricas de Verificación — Sprint Judicial
 
-Estado al 2026-10-09.
+Estado al 2026-12-28.
 
 ## Pruebas automáticas
 
@@ -12,12 +12,12 @@ Estado al 2026-10-09.
 | test-accessibility | 28 | HTML semántico, skip-link, `aria-*`, alt, jerarquía de encabezados |
 | test-seo | 16 | Título, descripción, canonical, Open Graph, Twitter, JSON-LD |
 | test-css | 33 | Tokens, mobile first, reduced motion, microinteracciones |
-| test-links | 22 | Anclas internas, CTAs, assets existentes, `rel="noopener"` |
-| test-compliance | 52 | Reglas de contenido SPEC-004 sobre `index.html`, `llms.txt`, `humans.txt`, `README.md`, `package.json` |
+| test-links | 37 | Anclas internas, CTAs, assets existentes, `rel="noopener"` |
+| test-compliance | 68 | Reglas de contenido SPEC-004 sobre `index.html`, `llms.txt`, `humans.txt`, `README.md`, `package.json` |
 | test-js-selectors | 24 | Todo selector de `main.js` existe en el HTML |
 | test-css-usage | 2 | Ninguna clase de `styles.css` sin uso |
 | test-rotator | 26 | `HeroRotator` con temporizadores falsos: pausa, hover, pestaña oculta, movimiento reducido |
-| **Total** | **235** | **0 fallos** |
+| **Total** | **266** | **0 fallos** |
 
 Cada suite también se corre sola, por ejemplo `npm run test:seo`.
 

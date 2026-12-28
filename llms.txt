@@ -21,6 +21,7 @@ Temas: informática jurídica, automatización de trámites judiciales y goberna
 ## Escritos
 
 - Blog: https://blog.sprintjudicial.com
+- Arbeláez Álvarez, D. (2026). Estado del arte de planificadores de IA simbólica y su potencial en LegalTech: hacia arquitecturas neurosimbólicas para la verdad procesal. Cuaderno Activa, 18(1), 77–91. https://doi.org/10.53995/20278101.2175
 - Arbeláez Álvarez, D. (2024). Entrevistas guiadas para la optimización de procesos judiciales: un enfoque desde el LegalTech. Cuaderno Activa, 16(1), 37–47. https://ojs.tdea.edu.co/index.php/cuadernoactiva/article/view/1858
 
 ## Transparencia

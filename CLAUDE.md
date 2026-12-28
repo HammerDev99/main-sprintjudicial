@@ -116,14 +116,14 @@ Despliegue: un push a `main` en GitHub dispara un webhook al panel del autor (`p
 ```
 Reposicionamiento académico (SPEC-004):   ✅ 2026-10-09
 Estructura visual y dinamismo (SPEC-005): ✅ 2026-10-09
+Actualización de contenido:                ✅ 2026-12-28 (artículo de 2026 en Cuaderno Activa, panel de niñez)
 Pendientes: Relevo / PrismaRPA / HabeasSafe (con repo público, licencia, sin datos laborales),
-            revisión de docs en otros repos y sitios, og-image,
-            artículo en prensa de Cuaderno Activa (agregar volumen, páginas y enlace al publicarse)
+            revisión de docs en otros repos y sitios, og-image
 ```
 
 | Métrica | Valor |
 |---------|-------|
-| Tests | 263 passed, 0 failed |
+| Tests | 266 passed, 0 failed |
 | Herramientas publicadas | 3 (AgilEx, TYBABot, DisciplinaJudicialAI), MIT |
 | Secciones de la portada | Hero + 5 + pie |
 

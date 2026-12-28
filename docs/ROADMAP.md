@@ -1,6 +1,6 @@
 # Sprint Judicial — Roadmap
 
-> Última actualización: 2026-10-09
+> Última actualización: 2026-12-28
 
 ## Visión
 
@@ -27,7 +27,7 @@ Mantener sprintjudicial.com como espacio personal y académico: software libre, 
 
 | Métrica | Valor |
 |---------|-------|
-| Tests (`npm test`) | 235 passed, 0 failed (9 archivos) |
+| Tests (`npm test`) | 266 passed, 0 failed (9 archivos) |
 | Secciones de la portada | Hero, Qué hago, Herramientas (con Reconocimientos), Mentoría abierta, Docencia y conferencias, Escritos, Pie |
 | Herramientas publicadas | 3 (AgilEx, TYBABot, DisciplinaJudicialAI), licencia MIT |
 | Dependencias en producción | 0 |

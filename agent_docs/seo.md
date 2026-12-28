@@ -33,7 +33,7 @@ No se usan `ProfessionalService`, `FAQPage`, `telephone` ni `address`: el sitio 
 | Archivo | Contenido |
 |---------|-----------|
 | `robots.txt` | `Allow: /` y enlace al sitemap |
-| `sitemap.xml` | Una URL (`https://sprintjudicial.com/`), `lastmod` 2026-10-09 |
+| `sitemap.xml` | Dos URL (`https://sprintjudicial.com/` y `/privacidad/`); `lastmod` de la portada 2026-12-28 |
 | `llms.txt` | Resumen para modelos de lenguaje: herramientas MIT, mentoría abierta, docencia, escritos, nota de transparencia y licencia CC BY 4.0 |
 | `humans.txt` | Autoría, estándares y licencia de contenidos |
 | `security.txt` y `.well-known/` | Contacto de seguridad |

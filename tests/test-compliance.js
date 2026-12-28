@@ -90,7 +90,9 @@ const REQUIRED_IN_INDEX = [
   { label: 'Correo de contacto', text: 'contacto@sprintjudicial.com', exact: true },
   { label: 'Enlace al portafolio', text: 'portfolio.sprintjudicial.com', exact: true },
   { label: 'Enlace a Google Scholar', text: 'scholar.google.com/citations?user=T5zXXTcAAAAJ', exact: true },
-  { label: 'Enlace al artículo de Cuaderno Activa', text: 'ojs.tdea.edu.co/index.php/cuadernoactiva/article/view/1858', exact: true }
+  { label: 'Enlace al artículo de Cuaderno Activa', text: 'ojs.tdea.edu.co/index.php/cuadernoactiva/article/view/1858', exact: true },
+  { label: 'DOI del artículo de Cuaderno Activa de 2026', text: 'doi.org/10.53995/20278101.2175', exact: true },
+  { label: 'Cita del artículo de 2026 con volumen y páginas', text: '18(1), 77–91' }
 ];
 
 function decodeEntities(text) {
@@ -190,6 +192,7 @@ for (const item of REQUIRED_IN_INDEX) {
   const found = item.exact ? visibleIndex.includes(item.text) : indexText.includes(normalize(item.text));
   check(found, item.label);
 }
+check(!indexText.includes('en prensa'), 'Sin publicaciones marcadas como «en prensa»');
 
 console.log('\n--- Contenido obligatorio en privacidad/index.html ---\n');
 
