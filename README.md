@@ -158,7 +158,7 @@ Los contenidos del sitio se publican bajo [CC BY 4.0](https://creativecommons.or
 
 ## Contacto
 
-**Daniel Arbeláez Álvarez** — Ingeniero de software, especialista en Inteligencia Artificial (UNIR)
+**Daniel Arbeláez Álvarez** — Ingeniero de software
 
 - Correo: [contacto@sprintjudicial.com](mailto:contacto@sprintjudicial.com)
 - LinkedIn: [linkedin.com/in/daniel-arbelaez-](https://www.linkedin.com/in/daniel-arbelaez-)
