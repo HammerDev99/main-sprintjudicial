@@ -1,6 +1,6 @@
 # Métricas de Verificación — Sprint Judicial
 
-Estado al 2026-12-28.
+Estado al 2026-12-30.
 
 ## Pruebas automáticas
 
@@ -10,14 +10,14 @@ Estado al 2026-12-28.
 |-------|---------|--------------|
 | test-structure | 32 | Archivos esperados, orden de secciones, ids, scripts y estilos enlazados |
 | test-accessibility | 28 | HTML semántico, skip-link, `aria-*`, alt, jerarquía de encabezados |
-| test-seo | 16 | Título, descripción, canonical, Open Graph, Twitter, JSON-LD |
+| test-seo | 29 | Título, descripción, canonical, Open Graph, Twitter, JSON-LD, imagen social (URL, medidas y peso del PNG) |
 | test-css | 33 | Tokens, mobile first, reduced motion, microinteracciones |
-| test-links | 37 | Anclas internas, CTAs, assets existentes, `rel="noopener"` |
-| test-compliance | 68 | Reglas de contenido SPEC-004 sobre `index.html`, `llms.txt`, `humans.txt`, `README.md`, `package.json` |
+| test-links | 40 | Anclas internas, CTAs, assets existentes (también los referenciados desde `<meta>`), `rel="noopener"` |
+| test-compliance | 75 | Reglas de contenido SPEC-004 sobre `index.html`, `privacidad/index.html`, `llms.txt`, `humans.txt`, `README.md`, `package.json`; incluye la frase vetada «a título personal» |
 | test-js-selectors | 24 | Todo selector de `main.js` existe en el HTML |
 | test-css-usage | 2 | Ninguna clase de `styles.css` sin uso |
 | test-rotator | 26 | `HeroRotator` con temporizadores falsos: pausa, hover, pestaña oculta, movimiento reducido |
-| **Total** | **266** | **0 fallos** |
+| **Total** | **289** | **0 fallos** |
 
 Cada suite también se corre sola, por ejemplo `npm run test:seo`.
 
@@ -31,7 +31,7 @@ npx stylelint "css/**/*.css"
 npx eslint js/
 ```
 
-Hay hallazgos heredados: `no-var` en `main.js`, `no-redundant-role` por el `role="list"` intencional (VoiceOver) y prefijos `-webkit-`. **Criterio: no introducir reglas nuevas respecto a esa línea base.** Los scripts `lint:css` y `lint:js` usan `--fix`; revisar el diff antes de aceptar.
+Estado: `eslint js/` y `stylelint` sin hallazgos; `html-validate` solo reporta `no-redundant-role` por el `role="list"` intencional (VoiceOver). En `.stylelintrc.json` se permiten `-webkit-backdrop-filter` y `-webkit-background-clip` (necesarios en Safari) y las media queries usan `min-width`. **Criterio: no introducir hallazgos nuevos respecto a esa línea base.** Los scripts `lint:css` y `lint:js` usan `--fix`; revisar el diff antes de aceptar.
 
 ## Revisión visual manual
 
@@ -69,7 +69,7 @@ Registrar aquí el resultado y la fecha de la primera medición. Peso esperado: 
 
 ## SEO
 
-Todo lo de `seo.md` está completo salvo la imagen social (`og-image.png`), pendiente.
+Todo lo de `seo.md` está completo, incluida la imagen social (`src/og-image.png`, 2026-12-30).
 
 ## Seguridad
 

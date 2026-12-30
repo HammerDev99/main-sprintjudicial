@@ -38,7 +38,7 @@ Idioma: texto y documentación en español; identificadores de código en inglé
 
 ## Linters y criterio
 
-Dependencias de desarrollo (`npm install --no-package-lock`): html-validate, stylelint, eslint. Hay hallazgos heredados (`no-var` en `main.js`, `no-redundant-role` por el `role="list"` intencional, prefijos `-webkit-`). **Criterio: un cambio no puede introducir reglas nuevas respecto a esa línea base**; no se exige dejar los linters en cero.
+Dependencias de desarrollo (`npm install --no-package-lock`): html-validate, stylelint, eslint. Estado: `eslint js/` y `stylelint` sin hallazgos; `html-validate` solo reporta `no-redundant-role` por el `role="list"` intencional (VoiceOver). En `.stylelintrc.json` se permiten `-webkit-backdrop-filter` y `-webkit-background-clip` (necesarios en Safari) y las media queries usan `min-width`. **Criterio: un cambio no puede introducir hallazgos nuevos respecto a esa línea base.**
 
 ## Tests
 

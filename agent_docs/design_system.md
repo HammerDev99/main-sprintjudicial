@@ -17,7 +17,7 @@ Tema oscuro único (no hay modo claro). Los valores salen de `:root` en `css/sty
 | `--green` `--purple` `--red` | #10B981 #8B5CF6 #EF4444 | Reservados |
 | `--text` | #E2E8F0 | Texto de cuerpo |
 | `--text-muted` | #94A3B8 | Texto secundario |
-| `--white` | #FFFFFF | Títulos |
+| `--white` | #FFF | Títulos |
 | `--border` | rgba(255,255,255,0.08) | Bordes finos |
 | `--glass-bg` `--glass-border` | rgba(15,36,64,0.7) / rgba(255,255,255,0.12) | Navbar translúcido |
 

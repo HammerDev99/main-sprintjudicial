@@ -79,6 +79,49 @@ for (const [prop, name] of twitterChecks) {
   }
 }
 
+// Imagen social (og-image)
+console.log('\n--- Imagen social ---\n');
+
+const OG_IMAGE_PATH = 'src/og-image.png';
+const OG_IMAGE_URL = `https://sprintjudicial.com/${OG_IMAGE_PATH}`;
+const OG_IMAGE_WIDTH = 1200;
+const OG_IMAGE_HEIGHT = 630;
+const OG_IMAGE_MAX_BYTES = 300 * 1024;
+const PNG_SIGNATURE = '89504e470d0a1a0a';
+
+function metaContent(attribute, key) {
+  const match = html.match(new RegExp(`<meta ${attribute}="${key}" content="([^"]*)"`));
+  return match ? match[1] : null;
+}
+
+check(metaContent('property', 'og:image') === OG_IMAGE_URL, `og:image apunta a ${OG_IMAGE_URL}`);
+check(metaContent('property', 'og:image:type') === 'image/png', 'og:image:type es image/png');
+check(metaContent('property', 'og:image:width') === String(OG_IMAGE_WIDTH), `og:image:width es ${OG_IMAGE_WIDTH}`);
+check(metaContent('property', 'og:image:height') === String(OG_IMAGE_HEIGHT), `og:image:height es ${OG_IMAGE_HEIGHT}`);
+check(Boolean(metaContent('property', 'og:image:alt')), 'og:image:alt con texto alternativo');
+check(metaContent('name', 'twitter:card') === 'summary_large_image', 'twitter:card es summary_large_image');
+check(metaContent('name', 'twitter:image') === OG_IMAGE_URL, 'twitter:image apunta a la misma imagen');
+check(Boolean(metaContent('name', 'twitter:image:alt')), 'twitter:image:alt con texto alternativo');
+
+const ogImageFile = path.join(ROOT, OG_IMAGE_PATH);
+const ogImageExists = fs.existsSync(ogImageFile);
+check(ogImageExists, `${OG_IMAGE_PATH} existe`);
+if (ogImageExists) {
+  const image = fs.readFileSync(ogImageFile);
+  check(image.subarray(0, 8).toString('hex') === PNG_SIGNATURE, `${OG_IMAGE_PATH} es un PNG válido`);
+  // IHDR: ancho y alto en los bytes 16-23 (big endian)
+  const width = image.readUInt32BE(16);
+  const height = image.readUInt32BE(20);
+  check(
+    width === OG_IMAGE_WIDTH && height === OG_IMAGE_HEIGHT,
+    `${OG_IMAGE_PATH} mide ${OG_IMAGE_WIDTH}x${OG_IMAGE_HEIGHT} (mide ${width}x${height})`
+  );
+  check(
+    image.length <= OG_IMAGE_MAX_BYTES,
+    `${OG_IMAGE_PATH} pesa menos de ${OG_IMAGE_MAX_BYTES / 1024} KB (pesa ${Math.round(image.length / 1024)} KB)`
+  );
+}
+
 // Schema.org
 console.log('\n--- Schema.org ---\n');
 const hasSchema = html.includes('application/ld+json');

@@ -80,7 +80,7 @@ check(css.includes('scroll-behavior: smooth'), 'Scroll suave habilitado');
 
 // Animaciones
 check(css.includes('@keyframes'), 'Keyframes de animación definidos');
-check(css.includes('fadeUp') || css.includes('fade-up'), 'Animación fadeUp definida');
+check(css.includes('@keyframes fade-up'), 'Animación fade-up definida');
 
 // No !important (excepto en utilities)
 const importantCount = (css.match(/!important/g) || []).length;

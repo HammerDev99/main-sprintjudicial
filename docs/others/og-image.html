@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Plantilla de la imagen social (og-image) | Sprint Judicial</title>
+  <!--
+    Plantilla de src/og-image.png (1200x630). No se sirve en producción.
+    Regenerar tras cambiar el texto del hero (ver agent_docs/seo.md):
+
+    chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+      --window-size=1200,630 --virtual-time-budget=8000 \
+      --screenshot=src/og-image.png docs/others/og-image.html
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=block" rel="stylesheet">
+  <style>
+    :root {
+      --deep: #0B1D33;
+      --navy: #152A4A;
+      --accent-light: #60A5FA;
+      --teal: #06B6D4;
+      --gold: #F59E0B;
+      --surface-light: #1A3558;
+      --text: #E2E8F0;
+      --text-muted: #94A3B8;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 72px 60px;
+      background: var(--deep);
+      border-top: 10px solid var(--accent-light);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+    }
+
+    .card__brand {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .card__logo {
+      color: var(--white);
+      font-family: 'Source Serif 4', serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .card__logo-accent {
+      color: var(--accent-light);
+    }
+
+    .card__url {
+      color: var(--text-muted);
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .card__label {
+      margin-bottom: 22px;
+      color: var(--accent-light);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .card__title {
+      max-width: 1000px;
+      color: var(--white);
+      font-family: 'Source Serif 4', serif;
+      font-size: 68px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.12;
+    }
+
+    .card__title-accent {
+      color: var(--accent-light);
+    }
+
+    .card__chips {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .card__chip {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border: 2px solid var(--surface-light);
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .card__dot {
+      flex: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .card__dot--teal { background: var(--teal); }
+    .card__dot--blue { background: var(--accent-light); }
+    .card__dot--gold { background: var(--gold); }
+  </style>
+</head>
+<body>
+  <header class="card__brand">
+    <p class="card__logo">Sprint<span class="card__logo-accent">Judicial</span></p>
+    <p class="card__url">sprintjudicial.com</p>
+  </header>
+
+  <main>
+    <p class="card__label">Daniel Arbel&aacute;ez &Aacute;lvarez &middot; Ingeniero de software</p>
+    <h1 class="card__title">Ense&ntilde;o y documento c&oacute;mo automatizar tr&aacute;mites judiciales con <span class="card__title-accent">software libre</span>.</h1>
+  </main>
+
+  <ul class="card__chips">
+    <li class="card__chip"><span class="card__dot card__dot--teal"></span>Herramientas de c&oacute;digo abierto</li>
+    <li class="card__chip"><span class="card__dot card__dot--blue"></span>Mentor&iacute;a abierta</li>
+    <li class="card__chip"><span class="card__dot card__dot--gold"></span>Docencia y conferencias</li>
+  </ul>
+</body>
+</html>

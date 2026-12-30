@@ -34,7 +34,7 @@ const SprintJudicial = (() => {
     const toggle = $('.navbar__toggle');
     const links = $('.navbar__links');
 
-    if (!navbar || !toggle || !links) return;
+    if (!navbar || !toggle || !links) { return; }
 
     // Toggle mobile menu
     function openMenu() {
@@ -87,12 +87,12 @@ const SprintJudicial = (() => {
 
     // Focus trap for mobile menu
     function handleFocusTrap(e) {
-      if (!state.menuOpen || e.key !== 'Tab') return;
+      if (!state.menuOpen || e.key !== 'Tab') { return; }
 
-      var focusableElements = links.querySelectorAll('a, button');
-      var focusable = [toggle].concat(Array.from(focusableElements));
-      var firstFocusable = focusable[0];
-      var lastFocusable = focusable[focusable.length - 1];
+      const focusableElements = links.querySelectorAll('a, button');
+      const focusable = [toggle].concat(Array.from(focusableElements));
+      const firstFocusable = focusable[0];
+      const lastFocusable = focusable[focusable.length - 1];
 
       if (e.shiftKey) {
         if (document.activeElement === firstFocusable) {
@@ -149,10 +149,10 @@ const SprintJudicial = (() => {
     $$('a[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function (e) {
         const href = link.getAttribute('href');
-        if (href === '#') return;
+        if (href === '#') { return; }
 
         const target = $(href);
-        if (!target) return;
+        if (!target) { return; }
 
         e.preventDefault();
         const navHeight = parseInt(
@@ -181,18 +181,18 @@ const SprintJudicial = (() => {
   // --- Scroll Indicator ---
 
   function initScrollIndicator() {
-    var indicator = $('.hero__scroll-indicator');
-    if (!indicator) return null;
+    const indicator = $('.hero__scroll-indicator');
+    if (!indicator) { return null; }
     return indicator;
   }
 
   // --- Unified Scroll Handler ---
 
   function initUnifiedScroll() {
-    var navbar = $('.navbar');
-    var indicator = initScrollIndicator();
-    var backToTop = $('.back-to-top');
-    var ticking = false;
+    const navbar = $('.navbar');
+    const indicator = initScrollIndicator();
+    const backToTop = $('.back-to-top');
+    let ticking = false;
 
     if (backToTop) {
       backToTop.addEventListener('click', function () {
@@ -203,11 +203,11 @@ const SprintJudicial = (() => {
     function onScroll() {
       if (!ticking) {
         window.requestAnimationFrame(function () {
-          var scrollY = window.scrollY;
+          const scrollY = window.scrollY;
 
           // Navbar scroll state
           if (navbar) {
-            var isScrolled = scrollY > SCROLL_THRESHOLD;
+            const isScrolled = scrollY > SCROLL_THRESHOLD;
             if (isScrolled !== state.scrolled) {
               state.scrolled = isScrolled;
               navbar.classList.toggle('navbar--scrolled', isScrolled);
@@ -237,25 +237,25 @@ const SprintJudicial = (() => {
   // --- Active Nav Tracking ---
 
   function initActiveNav() {
-    var navLinks = $$('.navbar__link[href^="#"]');
-    if (navLinks.length === 0) return;
+    const navLinks = $$('.navbar__link[href^="#"]');
+    if (navLinks.length === 0) { return; }
 
-    var sections = [];
+    const sections = [];
     navLinks.forEach(function (link) {
-      var id = link.getAttribute('href').slice(1);
-      var section = document.getElementById(id);
+      const id = link.getAttribute('href').slice(1);
+      const section = document.getElementById(id);
       if (section) {
         sections.push({ el: section, link: link });
       }
     });
 
-    if (sections.length === 0) return;
+    if (sections.length === 0) { return; }
 
-    var observer = new IntersectionObserver(function (entries) {
+    const observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           navLinks.forEach(function (l) { l.classList.remove('is-active'); });
-          var match = sections.find(function (s) { return s.el === entry.target; });
+          const match = sections.find(function (s) { return s.el === entry.target; });
           if (match) {
             match.link.classList.add('is-active');
           }
@@ -271,12 +271,12 @@ const SprintJudicial = (() => {
   // --- Resize Handler ---
 
   function initResizeHandler() {
-    var toggle = $('.navbar__toggle');
-    var links = $('.navbar__links');
+    const toggle = $('.navbar__toggle');
+    const links = $('.navbar__links');
 
-    if (!toggle || !links) return;
+    if (!toggle || !links) { return; }
 
-    var mql = window.matchMedia('(min-width: 768px)');
+    const mql = window.matchMedia('(min-width: 768px)');
 
     function handleResize() {
       if (mql.matches && state.menuOpen) {
@@ -294,60 +294,60 @@ const SprintJudicial = (() => {
   // --- Blog Feed ---
 
   function initBlogFeed() {
-    var grid = document.getElementById('blog-feed');
-    var fallback = document.getElementById('blog-fallback');
-    if (!grid) return;
+    const grid = document.getElementById('blog-feed');
+    const fallback = document.getElementById('blog-fallback');
+    if (!grid) { return; }
 
-    var BLOG_RSS = 'https://blog.sprintjudicial.com/index.xml';
-    var MAX_POSTS = 3;
+    const BLOG_RSS = 'https://blog.sprintjudicial.com/index.xml';
+    const MAX_POSTS = 3;
 
-    var controller = new AbortController();
-    var timeoutId = setTimeout(function () { controller.abort(); }, 8000);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(function () { controller.abort(); }, 8000);
 
     fetch(BLOG_RSS, { signal: controller.signal })
       .then(function (res) {
         clearTimeout(timeoutId);
-        if (!res.ok) throw new Error('RSS fetch failed');
+        if (!res.ok) { throw new Error('RSS fetch failed'); }
         return res.text();
       })
       .then(function (text) {
-        var parser = new DOMParser();
-        var xml = parser.parseFromString(text, 'text/xml');
-        var items = xml.querySelectorAll('item');
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(text, 'text/xml');
+        const items = xml.querySelectorAll('item');
 
-        if (items.length === 0) throw new Error('No items');
+        if (items.length === 0) { throw new Error('No items'); }
 
-        var count = 0;
-        var fragment = document.createDocumentFragment();
+        let count = 0;
+        const fragment = document.createDocumentFragment();
 
         items.forEach(function (item) {
-          if (count >= MAX_POSTS) return;
+          if (count >= MAX_POSTS) { return; }
 
-          var itemTitle = item.querySelector('title');
-          var itemLink = item.querySelector('link');
-          var description = item.querySelector('description');
-          var pubDate = item.querySelector('pubDate');
+          const itemTitle = item.querySelector('title');
+          const itemLink = item.querySelector('link');
+          const description = item.querySelector('description');
+          const pubDate = item.querySelector('pubDate');
 
-          if (!itemTitle || !itemLink) return;
+          if (!itemTitle || !itemLink) { return; }
 
-          var titleText = itemTitle.textContent;
-          var linkText = itemLink.textContent;
+          const titleText = itemTitle.textContent;
+          const linkText = itemLink.textContent;
 
           // Skip non-article pages
-          if (titleText === 'Archives' || titleText === 'Tags') return;
+          if (titleText === 'Archives' || titleText === 'Tags') { return; }
 
-          var excerptText = '';
+          let excerptText = '';
           if (description) {
-            var tmp = document.createElement('div');
+            const tmp = document.createElement('div');
             tmp.textContent = description.textContent;
-            var plainText = tmp.textContent.substring(0, 150);
-            if (tmp.textContent.length > 150) plainText += '\u2026';
+            let plainText = tmp.textContent.substring(0, 150);
+            if (tmp.textContent.length > 150) { plainText += '\u2026'; }
             excerptText = plainText;
           }
 
-          var dateStr = '';
+          let dateStr = '';
           if (pubDate) {
-            var d = new Date(pubDate.textContent);
+            const d = new Date(pubDate.textContent);
             if (!isNaN(d)) {
               dateStr = d.toLocaleDateString('es-CO', {
                 year: 'numeric', month: 'long', day: 'numeric'
@@ -355,32 +355,32 @@ const SprintJudicial = (() => {
             }
           }
 
-          var card = document.createElement('a');
+          const card = document.createElement('a');
           card.href = linkText;
           card.className = 'blog__card';
           card.target = '_blank';
           card.rel = 'noopener noreferrer';
 
           if (dateStr) {
-            var dateSpan = document.createElement('span');
+            const dateSpan = document.createElement('span');
             dateSpan.className = 'blog__card-date';
             dateSpan.textContent = dateStr;
             card.appendChild(dateSpan);
           }
 
-          var titleEl = document.createElement('h4');
+          const titleEl = document.createElement('h4');
           titleEl.className = 'blog__card-title';
           titleEl.textContent = titleText;
           card.appendChild(titleEl);
 
           if (excerptText) {
-            var excerptEl = document.createElement('p');
+            const excerptEl = document.createElement('p');
             excerptEl.className = 'blog__card-excerpt';
             excerptEl.textContent = excerptText;
             card.appendChild(excerptEl);
           }
 
-          var readMore = document.createElement('span');
+          const readMore = document.createElement('span');
           readMore.className = 'blog__card-link';
           readMore.textContent = 'Leer m\u00E1s \u2192';
           card.appendChild(readMore);
@@ -392,7 +392,7 @@ const SprintJudicial = (() => {
         if (count > 0) {
           grid.textContent = '';
           grid.appendChild(fragment);
-          if (fallback) fallback.style.display = 'none';
+          if (fallback) { fallback.style.display = 'none'; }
         }
       })
       .catch(function () {
@@ -404,8 +404,8 @@ const SprintJudicial = (() => {
   // --- Hero Rotator ---
 
   function initHeroRotator() {
-    var rotator = $('.rotator');
-    if (!rotator || typeof HeroRotator === 'undefined') return;
+    const rotator = $('.rotator');
+    if (!rotator || typeof HeroRotator === 'undefined') { return; }
 
     HeroRotator.create({
       items: $$('.rotator__item', rotator),

@@ -71,6 +71,12 @@ const FORBIDDEN = [
     patterns: [/paypal/, /\bvaki\b/, /patreon/, /\bdona(r|cion|ciones)\b/, /\bnequi\b/, /daviplata/]
   },
   {
+    // Vetada por el autor el 2026-12-30: se dice «en nombre propio»
+    group: 'Frase vetada',
+    scope: 'text',
+    patterns: [/a titulo personal/]
+  },
+  {
     group: 'Schema comercial',
     scope: 'full',
     files: ['index.html'],
@@ -198,7 +204,7 @@ console.log('\n--- Contenido obligatorio en privacidad/index.html ---\n');
 
 const REQUIRED_IN_PRIVACY = [
   { label: 'Nota de transparencia literal', text: TRANSPARENCY_NOTE },
-  { label: 'Responsable a título personal', text: 'Daniel Arbeláez Álvarez, persona natural, a título personal' },
+  { label: 'Responsable en nombre propio', text: 'Daniel Arbeláez Álvarez, persona natural, en nombre propio' },
   { label: 'Correo de contacto', text: 'contacto@sprintjudicial.com', exact: true },
   { label: 'Marco legal', text: 'Ley 1581 de 2012' },
   { label: 'Autoridad de protección de datos', text: 'Superintendencia de Industria y Comercio' },
@@ -224,7 +230,8 @@ const SELF_TEST_CASES = [
   { input: '<meta name="description" content="Consultoria y precios desde $80.000">', group: 'Precios' },
   { input: '<a href="#x" aria-label="Cotizar servicio">Ver</a>', group: 'Venta' },
   { input: '<a href="https://paypal.me/autor">Invítame un café</a>', group: 'Recaudo' },
-  { input: '<a href="https://api.whatsapp.com/send?phone=573000000000">Escríbeme</a>', group: 'Contacto comercial' }
+  { input: '<a href="https://api.whatsapp.com/send?phone=573000000000">Escríbeme</a>', group: 'Contacto comercial' },
+  { input: 'Escribo a t&iacute;tulo personal', group: 'Frase vetada' }
 ];
 
 for (const { input, group } of SELF_TEST_CASES) {

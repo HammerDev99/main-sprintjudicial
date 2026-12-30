@@ -65,7 +65,7 @@ npx stylelint "css/**/*.css"
 npx eslint js/
 ```
 
-Los linters ya reportaban hallazgos antes de SPEC-004 (por ejemplo no-var en main.js); el criterio es no introducir reglas nuevas. Los role="list" son intencionales: restauran la semántica de lista en VoiceOver cuando se usa list-style: none (html-validate los marca como no-redundant-role).
+ESLint y stylelint no reportan hallazgos; el criterio es no introducir nuevos. Los role="list" son intencionales: restauran la semántica de lista en VoiceOver cuando se usa list-style: none (html-validate los marca como no-redundant-role).
 
 Los 9 tests (`tests/`): `test-structure`, `test-accessibility`, `test-seo`, `test-css`, `test-links`, `test-compliance`, `test-js-selectors`, `test-css-usage` y `test-rotator`. El runner es `tests/run-all.js`.
 

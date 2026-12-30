@@ -69,7 +69,7 @@ npm install --no-package-lock         # solo para linters
 npx html-validate index.html && npx stylelint "css/**/*.css" && npx eslint js/
 ```
 
-Tests: structure, accessibility, seo, css, links, compliance, js-selectors, css-usage, rotator. Linters: no introducir reglas nuevas respecto a la línea base (heredados: no-var en main.js, no-redundant-role por `role="list"` intencional para VoiceOver, prefijos -webkit-).
+Tests: structure, accessibility, seo, css, links, compliance, js-selectors, css-usage, rotator. Linters: `eslint` y `stylelint` en cero; `html-validate` solo reporta no-redundant-role por `role="list"` intencional para VoiceOver. No introducir hallazgos nuevos (los prefijos `-webkit-` de backdrop-filter y background-clip están permitidos en `.stylelintrc.json` por Safari).
 
 Despliegue: un push a `main` en GitHub dispara un webhook al panel del autor (`panel.sprintjudicial.com`) que redepliega con Docker/nginx. No hay GitHub Actions. Verificar que el Dockerfile copie todos los directorios con assets (`src/`, `js/`, `css/`, `nginx/`).
 
@@ -96,7 +96,7 @@ Despliegue: un push a `main` en GitHub dispara un webhook al panel del autor (`p
 --deep: #0B1D33;  --navy: #152A4A;  --accent: #3B82F6;  --accent-light: #60A5FA;
 --teal: #06B6D4;  --gold: #F59E0B;  --green: #10B981;  --purple: #8B5CF6;  --red: #EF4444;
 --surface: #0F2440;  --surface-light: #1A3558;
---text: #E2E8F0;  --text-muted: #94A3B8;  --white: #FFFFFF;
+--text: #E2E8F0;  --text-muted: #94A3B8;  --white: #FFF;
 --font-display: 'Source Serif 4', serif;  --font-body: 'Inter', sans-serif;
 --container-max: 1100px;  --nav-height: 64px;
 ```
@@ -117,13 +117,16 @@ Despliegue: un push a `main` en GitHub dispara un webhook al panel del autor (`p
 Reposicionamiento académico (SPEC-004):   ✅ 2026-10-09
 Estructura visual y dinamismo (SPEC-005): ✅ 2026-10-09
 Actualización de contenido:                ✅ 2026-12-28 (artículo de 2026 en Cuaderno Activa, panel de niñez)
-Pendientes: Relevo / PrismaRPA / HabeasSafe (con repo público, licencia, sin datos laborales),
-            revisión de docs en otros repos y sitios, og-image
+Imagen social y linters:                  ✅ 2026-12-30 (src/og-image.png 1200x630, summary_large_image, ESLint y stylelint en cero)
+Pendientes: Relevo / HabeasSafe (en espera: repos aún privados; entran con repo público, licencia y sin datos laborales),
+            PrismaRPA (en desarrollo; piloto sujeto a autorización institucional; no se publica por ahora),
+            limpieza de los otros repos y sitios según la revisión del 2026-12-30 (ver docs/ROADMAP.md),
+            evaluar fotos en la portada cuando el portafolio con fotos esté desplegado
 ```
 
 | Métrica | Valor |
 |---------|-------|
-| Tests | 266 passed, 0 failed |
+| Tests | 289 passed, 0 failed |
 | Herramientas publicadas | 3 (AgilEx, TYBABot, DisciplinaJudicialAI), MIT |
 | Secciones de la portada | Hero + 5 + pie |
 

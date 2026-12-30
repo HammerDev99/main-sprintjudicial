@@ -101,8 +101,15 @@ const localSources = [...html.matchAll(/src="(?!https?:)([^"]+)"/g)].map(([, src
 for (const src of localSources) {
   check(fs.existsSync(path.join(ROOT, src)), `Asset referenciado existe: ${src}`);
 }
+// Las imágenes sociales se referencian con URL absoluta desde <meta content="...">
+const SITE_ORIGIN = 'https://sprintjudicial.com/';
+const metaSources = [...html.matchAll(/<meta[^>]+content="https:\/\/sprintjudicial\.com\/(src\/[^"]+)"/g)].map(([, src]) => src);
+for (const src of metaSources) {
+  check(fs.existsSync(path.join(ROOT, src)), `Asset referenciado en meta existe: ${SITE_ORIGIN}${src}`);
+}
+const usedSources = [...localSources, ...metaSources];
 for (const file of fs.readdirSync(path.join(ROOT, 'src'))) {
-  check(localSources.includes(`src/${file}`), `Asset de src/ en uso: ${file}`);
+  check(usedSources.includes(`src/${file}`), `Asset de src/ en uso: ${file}`);
 }
 
 // Página de privacidad (exigida por la app de LinkedIn)

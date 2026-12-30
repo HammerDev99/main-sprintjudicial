@@ -1,6 +1,6 @@
 # SEO y Meta Tags — Sprint Judicial
 
-Estado de `index.html` al 2026-10-09. El sitio es un espacio personal y académico; el SEO describe a la persona y su trabajo, no una oferta de servicios. `tests/test-seo.js` verifica lo esencial de esta guía.
+Estado de `index.html` al 2026-12-30. El sitio es un espacio personal y académico; el SEO describe a la persona y su trabajo, no una oferta de servicios. `tests/test-seo.js` verifica lo esencial de esta guía.
 
 ## `<head>`
 
@@ -15,10 +15,21 @@ Estado de `index.html` al 2026-10-09. El sitio es un espacio personal y académi
 En el HTML los caracteres acentuados van como entidades (`&aacute;`).
 
 ### Open Graph
-`og:title`, `og:description` (igual que la meta description), `og:url`, `og:type=website`, `og:locale=es_CO`, `og:site_name=Sprint Judicial`. **No hay `og:image`**: la imagen está pendiente.
+`og:title`, `og:description` (igual que la meta description), `og:url`, `og:type=website`, `og:locale=es_CO`, `og:site_name=Sprint Judicial`, y la imagen social: `og:image` (`https://sprintjudicial.com/src/og-image.png`), `og:image:type`, `og:image:width=1200`, `og:image:height=630` y `og:image:alt`.
 
 ### Twitter
-`twitter:card=summary` (sin imagen), con `twitter:title` y `twitter:description`. Cuando exista la imagen se pasará a `summary_large_image` y se agregará `twitter:image`.
+`twitter:card=summary_large_image`, con `twitter:title`, `twitter:description`, `twitter:image` (la misma imagen) y `twitter:image:alt`.
+
+### Imagen social
+`src/og-image.png` (1200x630, menos de 300 KB) se genera desde la plantilla `docs/others/og-image.html`, que no se sirve en producción. Repite el texto del hero con la identidad del sitio; no lleva fotos ni logos de terceros. Para regenerarla tras cambiar el texto del hero:
+
+```bash
+chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --virtual-time-budget=8000 \
+  --screenshot=src/og-image.png docs/others/og-image.html
+```
+
+nginx sirve los PNG con caché de 30 días (`immutable`) y las redes guardan su propia copia: si la imagen cambia, versionar la URL (`og-image.png?v=AAAAMMDD`, ajustando `OG_IMAGE_URL` en `test-seo.js` y la captura de `test-links.js`) y volver a inspeccionar la página en el Post Inspector de LinkedIn. `test-seo.js` verifica URL, medidas y peso; `test-links.js`, que el archivo esté en uso.
 
 ### Schema.org (JSON-LD)
 Un solo `<script type="application/ld+json">` con `@graph`:
@@ -33,7 +44,7 @@ No se usan `ProfessionalService`, `FAQPage`, `telephone` ni `address`: el sitio 
 | Archivo | Contenido |
 |---------|-----------|
 | `robots.txt` | `Allow: /` y enlace al sitemap |
-| `sitemap.xml` | Dos URL (`https://sprintjudicial.com/` y `/privacidad/`); `lastmod` de la portada 2026-12-28 |
+| `sitemap.xml` | Dos URL (`https://sprintjudicial.com/` y `/privacidad/`); `lastmod` de ambas 2026-12-30 |
 | `llms.txt` | Resumen para modelos de lenguaje: herramientas MIT, mentoría abierta, docencia, escritos, nota de transparencia y licencia CC BY 4.0 |
 | `humans.txt` | Autoría, estándares y licencia de contenidos |
 | `security.txt` y `.well-known/` | Contacto de seguridad |
@@ -52,12 +63,12 @@ No se usan `ProfessionalService`, `FAQPage`, `telephone` ni `address`: el sitio 
 - [x] Título único y descriptivo
 - [x] Meta description
 - [x] Canonical
-- [x] Open Graph y Twitter `summary`
+- [x] Open Graph y Twitter `summary_large_image`
 - [x] JSON-LD `@graph` Person + WebSite
 - [x] Un solo `h1` y jerarquía correcta
 - [x] `robots.txt`, `sitemap.xml`, `llms.txt`
 - [x] HTTPS con HSTS (nginx)
-- [ ] **Pendiente:** `og-image.png` (1200x630) y paso a `summary_large_image`
+- [x] `src/og-image.png` (1200x630) y `summary_large_image` (2026-12-30)
 - [ ] Medir Lighthouse (ver `verification_metrics.md`)
 
 ## Verificación

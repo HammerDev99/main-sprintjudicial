@@ -5,6 +5,16 @@
     "custom-property-pattern": null,
     "no-descending-specificity": null,
     "color-function-notation": null,
-    "alpha-value-notation": null
+    "alpha-value-notation": null,
+    "property-no-vendor-prefix": [
+      true,
+      {
+        "ignoreProperties": [
+          "backdrop-filter",
+          "background-clip"
+        ]
+      }
+    ],
+    "media-feature-range-notation": "prefix"
   }
 }
