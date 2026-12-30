@@ -12,12 +12,12 @@ Estado al 2026-12-30.
 | test-accessibility | 28 | HTML semántico, skip-link, `aria-*`, alt, jerarquía de encabezados |
 | test-seo | 29 | Título, descripción, canonical, Open Graph, Twitter, JSON-LD, imagen social (URL, medidas y peso del PNG) |
 | test-css | 33 | Tokens, mobile first, reduced motion, microinteracciones |
-| test-links | 40 | Anclas internas, CTAs, assets existentes (también los referenciados desde `<meta>`), `rel="noopener"` |
+| test-links | 57 | Anclas internas, CTAs, assets existentes (también los referenciados desde `<meta>`), `rel="noopener"`, portadas de publicaciones (alt, medidas, carga diferida, JPEG de máximo 40 KB) |
 | test-compliance | 75 | Reglas de contenido SPEC-004 sobre `index.html`, `privacidad/index.html`, `llms.txt`, `humans.txt`, `README.md`, `package.json`; incluye la frase vetada «a título personal» |
 | test-js-selectors | 24 | Todo selector de `main.js` existe en el HTML |
 | test-css-usage | 2 | Ninguna clase de `styles.css` sin uso |
 | test-rotator | 26 | `HeroRotator` con temporizadores falsos: pausa, hover, pestaña oculta, movimiento reducido |
-| **Total** | **289** | **0 fallos** |
+| **Total** | **306** | **0 fallos** |
 
 Cada suite también se corre sola, por ejemplo `npm run test:seo`.
 

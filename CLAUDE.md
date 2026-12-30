@@ -48,7 +48,7 @@ main-sprintjudicial/
 ├── js/
 │   ├── main.js              # IIFE SprintJudicial: navbar, animaciones, scroll, nav activa, feed RSS, rotador
 │   └── rotator.js           # HeroRotator (frase rotativa pausable)
-├── src/                     # Logo de AgilEx
+├── src/                     # Logo de AgilEx, imagen social y portadas de Cuaderno Activa
 ├── nginx/default.conf       # CSP estricta, HSTS, gzip, cache
 ├── tests/                   # 9 tests Node + run-all.js
 ├── agent_docs/              # Documentación técnica por tema
@@ -118,14 +118,14 @@ Reposicionamiento académico (SPEC-004):   ✅ 2026-10-09
 Estructura visual y dinamismo (SPEC-005): ✅ 2026-10-09
 Actualización de contenido:                ✅ 2026-12-28 (artículo de 2026 en Cuaderno Activa, panel de niñez)
 Imagen social y linters:                  ✅ 2026-12-30 (src/og-image.png 1200x630, summary_large_image, ESLint y stylelint en cero)
+Fotos en la portada:                      ✅ 2026-12-30 (decisión: sin fotos de eventos; solo las portadas de Cuaderno Activa junto a cada cita)
 Pendientes: Relevo / HabeasSafe (en espera: repos aún privados; entran con repo público, licencia y sin datos laborales),
-            PrismaRPA (en desarrollo; piloto sujeto a autorización institucional; no se publica por ahora),
-            evaluar fotos en la portada cuando el portafolio con fotos esté desplegado
+            PrismaRPA (en desarrollo; piloto sujeto a autorización institucional; no se publica por ahora)
 ```
 
 | Métrica | Valor |
 |---------|-------|
-| Tests | 289 passed, 0 failed |
+| Tests | 306 passed, 0 failed |
 | Herramientas publicadas | 3 (AgilEx, TYBABot, DisciplinaJudicialAI), MIT |
 | Secciones de la portada | Hero + 5 + pie |
 

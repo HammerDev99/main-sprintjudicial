@@ -1259,9 +1259,9 @@ section {
 
 .publication {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--space-md);
+  gap: var(--space-lg);
   padding: var(--space-xl);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1276,6 +1276,25 @@ section {
 .publication:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Portada de la revista: queda al lado del texto si cabe; si no, encima */
+.publication__cover {
+  flex: none;
+  width: 96px;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.publication__body {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  min-width: 0;
 }
 
 .publication__badge {

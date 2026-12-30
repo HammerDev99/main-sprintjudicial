@@ -11,6 +11,7 @@ css/animations.css      Keyframes y .reveal* (entrada al hacer scroll)
 js/rotator.js           HeroRotator.create(options), exportable a Node
 js/main.js              IIFE SprintJudicial (UI) y arranque en DOMContentLoaded
 src/Agilex-logo.png     Logo de AgilEx (tarjeta de herramienta)
+src/cuaderno-activa-*.jpg  Portadas de la revista (tarjetas de publicación)
 nginx/default.conf      CSP estricta, HSTS y demás cabeceras
 Dockerfile              nginx:alpine; copia cada archivo público
 llms.txt humans.txt robots.txt sitemap.xml security.txt  Archivos públicos

@@ -69,7 +69,7 @@ Tema oscuro único (no hay modo claro). Los valores salen de `:root` en `css/sty
 | `events` / `event` | Charlas realizadas, con `__badge`, `__title`, `__desc`, `__link` |
 | `writings` | Dos columnas de Escritos: blog y publicaciones |
 | `blog` | Feed del blog (`__grid`, `__card`) y bloque de respaldo `__fallback` |
-| `publication` | Cita del artículo académico |
+| `publication` | Cita del artículo académico con `__cover` (portada de la revista, 96 px) y `__body`; la portada queda al lado del texto si cabe y encima si no (`flex-wrap`, sin media query). Son las únicas fotografías de la portada: las fotos de eventos viven en el portafolio |
 | `footer` | Pie con navegación, enlaces externos, contacto y licencia |
 | `back-to-top` | Botón flotante de volver arriba |
 | `sr-only` | Texto solo para lector de pantalla; también el skip-link, visible al recibir foco |

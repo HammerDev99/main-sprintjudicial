@@ -137,11 +137,38 @@ check(
 
 // Caché del CSS: nginx lo guarda 7 días, así que todas las páginas
 // deben pedir la misma versión (?v=) de styles.css
-const cssVersion = (source) => (source.match(/styles\.css\?v=(\d{8})"/) || [])[1];
+const cssVersion = (source) => (source.match(/styles\.css\?v=(\d{8}[a-z]?)"/) || [])[1];
 check(
   Boolean(cssVersion(html)) && cssVersion(html) === cssVersion(privacyHtml),
   `index.html y privacidad/index.html piden la misma versión de styles.css (${cssVersion(html)} / ${cssVersion(privacyHtml)})`
 );
+
+// Portadas de las publicaciones académicas: una por artículo, livianas y con
+// medidas declaradas para no desplazar el contenido al cargar
+console.log('\n--- Portadas de publicaciones ---\n');
+const COVER_MAX_BYTES = 40 * 1024;
+const JPEG_SIGNATURE = 'ffd8ff';
+const tagAttribute = (tag, name) => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1] || '';
+const publications = html.match(/<article class="publication"[\s\S]*?<\/article>/g) || [];
+const covers = publications.map((block) => (block.match(/<img\s[^>]*class="publication__cover"[^>]*>/) || [])[0]);
+check(
+  publications.length > 0 && covers.every(Boolean),
+  `Cada publicación muestra la portada de la revista (${covers.filter(Boolean).length} de ${publications.length})`
+);
+for (const tag of covers.filter(Boolean)) {
+  const source = tagAttribute(tag, 'src');
+  const file = path.join(ROOT, source);
+  const exists = fs.existsSync(file);
+  check(exists, `La portada existe: ${source}`);
+  check(/^Portada de Cuaderno Activa, volumen \d+ \(\d{4}\)$/.test(tagAttribute(tag, 'alt')), `Texto alternativo descriptivo en ${source}`);
+  check(/^\d+$/.test(tagAttribute(tag, 'width')) && /^\d+$/.test(tagAttribute(tag, 'height')), `Medidas declaradas en ${source}`);
+  check(tagAttribute(tag, 'loading') === 'lazy', `Carga diferida en ${source}`);
+  if (exists) {
+    const bytes = fs.readFileSync(file);
+    check(bytes.subarray(0, 3).toString('hex') === JPEG_SIGNATURE, `${source} es un JPEG válido`);
+    check(bytes.length <= COVER_MAX_BYTES, `${source} pesa ${Math.round(bytes.length / 1024)} KB (máximo ${COVER_MAX_BYTES / 1024} KB)`);
+  }
+}
 
 // Analítica: Umami autoalojado en ambas páginas y permitido por la CSP
 console.log('\n--- Analítica (Umami) ---\n');
