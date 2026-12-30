@@ -1300,7 +1300,7 @@ section {
   color: var(--text);
 }
 
-/* Hover sobre .reveal--stagger: animations.css fija transform con especificidad (0,3,0) */
+/* Hover sobre .reveal--stagger: animations.css fija transform y transition en los hijos escalonados */
 .reveal--stagger.reveal--visible > .pillars__card:hover,
 .reveal--stagger.reveal--visible > .tool-card:hover,
 .reveal--stagger.reveal--visible > .topics__item:hover,

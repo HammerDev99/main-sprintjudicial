@@ -120,7 +120,6 @@ Actualización de contenido:                ✅ 2026-12-28 (artículo de 2026 en
 Imagen social y linters:                  ✅ 2026-12-30 (src/og-image.png 1200x630, summary_large_image, ESLint y stylelint en cero)
 Pendientes: Relevo / HabeasSafe (en espera: repos aún privados; entran con repo público, licencia y sin datos laborales),
             PrismaRPA (en desarrollo; piloto sujeto a autorización institucional; no se publica por ahora),
-            limpieza de los otros repos y sitios según la revisión del 2026-12-30 (ver docs/ROADMAP.md),
             evaluar fotos en la portada cuando el portafolio con fotos esté desplegado
 ```
 
